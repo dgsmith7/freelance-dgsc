@@ -6,27 +6,26 @@ function Hero({ scrollToSection }) {
   useEffect(() => {
     const videoElement = videoRef.current;
     if (videoElement) {
-      // Explicitly mute the video in JavaScript as well
       videoElement.muted = true;
 
-      // Set up a load event handler
-      const handleCanPlay = () => {
-        videoElement
-          .play()
-          .catch((error) => console.error("Video play failed:", error));
+      const playVideo = () => {
+        if (document.visibilityState === "visible" && videoElement.paused) {
+          videoElement
+            .play()
+            .catch((error) => console.error("Video play failed:", error));
+        }
       };
 
-      videoElement.addEventListener("canplay", handleCanPlay);
+      videoElement.addEventListener("canplay", playVideo);
+      document.addEventListener("visibilitychange", playVideo);
 
-      // Try to play immediately as well
       if (videoElement.readyState >= 3) {
-        videoElement
-          .play()
-          .catch((error) => console.error("Video play failed:", error));
+        playVideo();
       }
 
       return () => {
-        videoElement.removeEventListener("canplay", handleCanPlay);
+        videoElement.removeEventListener("canplay", playVideo);
+        document.removeEventListener("visibilitychange", playVideo);
       };
     }
   }, []);
@@ -38,7 +37,7 @@ function Hero({ scrollToSection }) {
     >
       {/* Video background */}
       <video
-        ref={videoRef} // <-- Add this reference connection
+        ref={videoRef}
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
         autoPlay
         muted
