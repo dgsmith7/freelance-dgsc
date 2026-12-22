@@ -5,7 +5,7 @@ function Pricing() {
     {
       name: "Standard",
       description: "For simple websites and basic applications",
-      price: "$2,500",
+      price: "$1,500",
       duration: "2-3 weeks",
       features: [
         "Responsive website or simple web app",
@@ -17,13 +17,13 @@ function Pricing() {
         "30 days support",
       ],
       suggested: "Ideal for small businesses and personal projects",
-      estimatedHours: "35-45 hours",
+      estimatedHours: "15-30 hours",
     },
     {
       name: "Professional",
       description: "For advanced websites and interactive applications",
-      price: "$4,000",
-      duration: "2-6 weeks",
+      price: "$3,000",
+      duration: "2-3 weeks",
       features: [
         "Dynamic web application",
         "Custom animations and interactions",
@@ -35,14 +35,14 @@ function Pricing() {
         "30 days support",
       ],
       suggested: "Perfect for established businesses and specialized needs",
-      estimatedHours: "45-75 hours",
+      estimatedHours: "30-45 hours",
       highlight: true,
     },
     {
       name: "Premium",
       description: "For specialized technical projects",
-      price: "$6,000+",
-      duration: "8-12 weeks",
+      price: "$3,000+",
+      duration: "4-6 weeks",
       features: [
         "Advanced 3D graphics or visualizations",
         "Custom WebGL or Three.js development",

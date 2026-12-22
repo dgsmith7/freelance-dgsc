@@ -104,7 +104,7 @@ const projects = [
       medium: "/images/ipfs-ecosystem-medium.webp",
       large: "/images/ipfs-ecosystem-large.webp",
     },
-    link: "https://pin.dgs-creative.com/nodeinfo",
+    link: "", //"https://pin.dgs-creative.com/nodeinfo",
     description:
       "An operating node on the decentralized 'Interplanetary File System (IPFS)', as well as an invitation-only personal file-pinning service and API to access the node.",
     categories: ["blockchain", "web"],
@@ -201,7 +201,7 @@ function Portfolio() {
     } else {
       const filtered = projects.filter(
         (project) =>
-          project.categories && project.categories.includes(categoryId)
+          project.categories && project.categories.includes(categoryId),
       );
       setFilteredProjects(filtered);
     }

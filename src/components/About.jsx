@@ -27,7 +27,8 @@ function About() {
             <div className="text-lightTextSecondary dark:text-darkTextSecondary mb-4">
               I combine technical expertise with creative vision to develop
               custom solutions that bridge the gap between design and
-              functionality.
+              functionality. I use the latest tools and technologies to ensure
+              my solutions are secure, innovative, and effective.
             </div>
 
             <div className="text-lightTextSecondary dark:text-darkTextSecondary mb-6">
