@@ -25,8 +25,8 @@ function TechStack() {
     {
       category: "Graphics & 3D",
       items: [
-        "WebGL",
-        "GLSL Shaders",
+        "WebGPU/WebGL",
+        "WGSL/GLSL Shaders",
         "Three.js",
         "Canvas API",
         "SVG Animation",
@@ -130,7 +130,7 @@ function TechStack() {
         </h2>
         <p className="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
           With a unique blend of technical expertise and creative vision, I
-          deliver solutions others can't provide
+          deliver solutions others can't provide.
         </p>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">

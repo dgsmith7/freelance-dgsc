@@ -267,7 +267,7 @@ function Portfolio() {
         <h2 className="text-3xl font-semibold text-center mb-2">Portfolio</h2>
         <p className="text-center text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
           Showcasing recent projects that demonstrate my expertise in advanced
-          web development technologies
+          web development technologies.
         </p>
 
         {/* Category Filter */}
