@@ -96,6 +96,32 @@ For more complex deployments with additional services:
 docker-compose up -d
 ```
 
+### Persistent screensaver download
+
+Use this permanent URL in other apps to open the main page directly at the
+Psychedelic Clock card, where visitors can download the free Mac desktop
+screensaver with one more click:
+
+```text
+https://www.dgs-creative.com/#psychedelic-clock
+```
+
+Keep the card's `psychedelic-clock` anchor unchanged to preserve this link.
+The card links to the archive at:
+
+```text
+https://www.dgs-creative.com/downloads/Psychedelic%20Clock%20Screensaver.zip
+```
+
+Keep `public/downloads/Psychedelic Clock Screensaver.zip` at the same path and
+with the same filename when replacing the archive, then rebuild and redeploy.
+Vite copies it into the production build, and the Express server sends
+it with `Content-Disposition: attachment` so links from other sites also prompt
+a download. The user's browser settings determine the save location or whether
+to show a save dialog. Static-only hosting must configure the same attachment
+header for this path; the HTML `download` attribute alone does not force
+cross-origin downloads.
+
 ## Project Structure
 
 ```

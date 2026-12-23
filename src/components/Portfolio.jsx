@@ -7,11 +7,18 @@ import React, { useState, useEffect, useRef } from "react";
 const projects = [
   {
     id: 10,
+    anchor: "psychedelic-clock",
     title: "Psychedelic Clock",
+    image: {
+      small: "/images/psychedelic-clock-1920x1080.webp",
+      medium: "/images/psychedelic-clock-1920x1080.webp",
+      large: "/images/psychedelic-clock-1920x1080.webp",
+    },
     description: "A psychedelic clock app in development.",
     categories: ["apps"],
     availability: "Coming soon",
-    screensaverStatus: "Free screensaver coming soon",
+    screensaverStatus: "Download free screensaver for Mac desktop",
+    screensaverDownload: "/downloads/Psychedelic%20Clock%20Screensaver.zip",
   },
   {
     id: 1,
@@ -196,7 +203,35 @@ function Portfolio() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [filteredProjects, setFilteredProjects] = useState(projects);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [linkedProjectAnchor, setLinkedProjectAnchor] = useState("");
   const projectRefs = useRef([]);
+
+  useEffect(() => {
+    const handleProjectHash = () => {
+      const project = projects.find(
+        (project) => project.anchor === window.location.hash.slice(1),
+      );
+      setLinkedProjectAnchor(project?.anchor || "");
+      if (project) {
+        setActiveFilter("all");
+        setFilteredProjects(projects);
+      }
+    };
+    handleProjectHash();
+    window.addEventListener("hashchange", handleProjectHash);
+    return () => window.removeEventListener("hashchange", handleProjectHash);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded || !linkedProjectAnchor) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(linkedProjectAnchor)?.scrollIntoView({
+        behavior: "instant",
+        block: "start",
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isLoaded, linkedProjectAnchor, filteredProjects]);
 
   /**
    * Updates filtered projects when category filter changes
@@ -309,25 +344,35 @@ function Portfolio() {
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"
           style={{
             opacity: isLoaded ? 1 : 0,
-            transform: isLoaded ? "translateY(0)" : "translateY(20px)",
+            transform: linkedProjectAnchor
+              ? "none"
+              : isLoaded
+                ? "translateY(0)"
+                : "translateY(20px)",
             transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
           }}
         >
           {filteredProjects.map((project, i) => {
-            const isVisible = visibleProjects.includes(project.id);
+            const isLinkedProject = project.anchor === linkedProjectAnchor;
+            const isVisible =
+              isLinkedProject || visibleProjects.includes(project.id);
             const animationDelay = `${i * 120}ms`;
 
             return (
               <div
                 key={project.id}
+                id={project.anchor}
                 ref={(el) => (projectRefs.current[i] = el)}
                 data-project-id={project.id}
-                className={`transform transition-all duration-700 ease-out ${
+                className={`scroll-mt-28 transform transition-all duration-700 ease-out ${
                   isVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-16"
                 }`}
-                style={{ transitionDelay: isVisible ? animationDelay : "0ms" }}
+                style={{
+                  transitionDelay: isVisible ? animationDelay : "0ms",
+                  transform: isLinkedProject ? "none" : undefined,
+                }}
               >
                 {project.link ? (
                   <a
@@ -435,7 +480,17 @@ function renderProjectCard(project, onImageLoad) {
             )}
             {project.screensaverStatus && (
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                {project.screensaverStatus}
+                {project.screensaverDownload ? (
+                  <a
+                    href={project.screensaverDownload}
+                    download="Psychedelic Clock Screensaver.zip"
+                    className="text-primary underline hover:no-underline"
+                  >
+                    {project.screensaverStatus}
+                  </a>
+                ) : (
+                  project.screensaverStatus
+                )}
               </p>
             )}
           </div>

@@ -35,6 +35,14 @@ app.use(cors(corsOptions));
 app.use(express.json()); // Parse JSON request bodies
 app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
 
+// Use an attachment response so links from other sites also download the file.
+app.get('/downloads/Psychedelic%20Clock%20Screensaver.zip', (req, res, next) => {
+  const downloadDirectory = isProduction ? '../dist/downloads' : '../public/downloads';
+  res.download(path.join(__dirname, downloadDirectory, 'Psychedelic Clock Screensaver.zip'), 'Psychedelic Clock Screensaver.zip', (err) => {
+    if (err) next(err);
+  });
+});
+
 // Serve static files from the React app
 if (isProduction) {
   // Serve static files from the React app build folder
@@ -171,7 +179,8 @@ ${details || message || 'No message provided'}
 // Add an error handler
 app.use((err, req, res, next) => {
   console.error("Express error:", err);
-  res.status(500).json({ error: "Server error", details: err.message });
+  if (res.headersSent) return next(err);
+  res.status(err.status || 500).json({ error: "Server error", details: err.message });
 });
 
 // Start the server
