@@ -6,6 +6,14 @@ import React, { useState, useEffect, useRef } from "react";
  */
 const projects = [
   {
+    id: 10,
+    title: "Psychedelic Clock",
+    description: "A psychedelic clock app in development.",
+    categories: ["apps"],
+    availability: "Coming soon",
+    screensaverStatus: "Free screensaver coming soon",
+  },
+  {
     id: 1,
     title: "3D Graphics Product / Concept Demo",
     image: {
@@ -148,6 +156,7 @@ const categories = [
   { id: "ai", label: "AI/ML" },
   { id: "web", label: "Web Development" },
   { id: "game", label: "Game Dev" },
+  { id: "apps", label: "Apps" },
 ];
 
 /**
@@ -418,6 +427,19 @@ function renderProjectCard(project, onImageLoad) {
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
           {project.description}
         </p>
+
+        {(project.availability || project.screensaverStatus) && (
+          <div className="mt-4 space-y-2">
+            {project.availability && (
+              <p className="font-medium text-primary">{project.availability}</p>
+            )}
+            {project.screensaverStatus && (
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {project.screensaverStatus}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Project categories tags */}
         {project.categories && (
