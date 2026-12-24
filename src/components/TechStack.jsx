@@ -3,6 +3,33 @@ import React from "react";
 function TechStack() {
   const skillCategories = [
     {
+      category: "Desktop and Mobile App Development",
+      items: [
+        "High-Performance Native Code",
+        "Custom Graphics & Interactive Visuals",
+        "Swift/SwiftUI",
+        "Metal",
+        "Mac OS, iOS, tvOS",
+      ],
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-8 w-8"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <rect x="3" y="4" width="13" height="10" rx="1.5" strokeWidth={2} />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M8 18h3m-1.5-4v4M20 8v12a1 1 0 01-1 1h-3a1 1 0 01-1-1V8a1 1 0 011-1h3a1 1 0 011 1zm-3.5 10h.01"
+          />
+        </svg>
+      ),
+    },
+    {
       category: "Front-End Development",
       items: ["React", "JavaScript", "HTML5/CSS3", "Tailwind CSS", "Three.js"],
       icon: (
@@ -130,7 +157,12 @@ function TechStack() {
         </h2>
         <p className="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
           With a unique blend of technical expertise and creative vision, I
-          deliver solutions others can't provide.
+          leverage modern tools to deliver solutions and visual appeal that AI
+          alone cannot provide. No vibecode, no slop, just{" "}
+          <span className="text-primary font-bold">
+            powerful solutions with a human touch
+          </span>
+          .
         </p>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -240,20 +272,21 @@ function TechStack() {
               </h4>
               <div className="text-gray-600 dark:text-gray-400">
                 Military leadership experience ensures projects are delivered
-                with precision, on time, and to specification.
+                with precision, on time, and to specification. SBA
+                Service-Disabled Veteran-Owned Business (SDVOSB) Certified
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 text-center">
+        {/* <div className="mt-12 text-center">
           <div className="inline-block px-6 py-3 rounded-lg bg-white dark:bg-gray-800 shadow-md">
             <p className="text-gray-700 dark:text-gray-300">
               <span className="font-semibold">Primary Languages:</span>{" "}
               JavaScript, Python
             </p>
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );

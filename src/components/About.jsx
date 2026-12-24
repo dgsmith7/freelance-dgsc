@@ -90,11 +90,24 @@ function About() {
 
           {/* Right column: VOB logo and certifications */}
           <div className="md:w-2/5 flex flex-col items-center">
-            <div className="mb-4 p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 flex items-center justify-center w-full max-w-sm">
+            <div className="mb-4 p-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 flex items-center justify-center w-full max-w-sm">
+              <img
+                src="/images/DGSCLogo.svg"
+                alt="DGS Creative LLC"
+                className="h-32 w-full object-contain"
+              />
+            </div>
+
+            <div className="mb-4 p-4 sm:p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 flex items-center justify-center gap-3 sm:gap-4 w-full max-w-sm">
               <img
                 src="/images/VOB-logo-transparent.png"
                 alt="Veteran Owned Business"
-                className="max-w-full h-auto max-h-40"
+                className="h-24 sm:h-28 md:h-32 w-auto max-w-[65%] object-contain"
+              />
+              <img
+                src="/images/Service-Disabled Veteran-Owned-Certified.png"
+                alt="Service-Disabled Veteran-Owned Certified"
+                className="h-24 sm:h-28 md:h-32 w-auto max-w-[35%] object-contain"
               />
             </div>
 
