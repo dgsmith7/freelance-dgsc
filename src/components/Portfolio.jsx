@@ -134,7 +134,7 @@ const projects = [
     },
     link: "https://robertburden.com",
     description:
-      "A visually stunning portfolio showcasing an artist's work and creative journey.",
+      "A visually stunning portfolio showcasing an artist's work and creative journey with content management system integration.",
     categories: ["3d", "web"],
   },
   {
@@ -147,7 +147,11 @@ const projects = [
     },
     link: "https://vlinc.com",
     description:
-      "A corporate website showcasing VLinc's logistics, engineering, training, and sustainment services.",
+      "VLinc's corporate website showcasing their services. Custom content management system for news and employees.",
+    designCredit: {
+      name: "Phil Thomas",
+      link: "https://www.instagram.com/philillustrated/",
+    },
     categories: ["web"],
   },
   {
@@ -387,7 +391,19 @@ function Portfolio() {
                   transform: isLinkedProject ? "none" : undefined,
                 }}
               >
-                {project.link ? (
+                {project.link && project.designCredit ? (
+                  <div className="group relative block rounded-lg shadow-lg overflow-hidden bg-white dark:bg-gray-800 h-full transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="absolute inset-0 z-10"
+                      aria-label={`View ${project.title} project details`}
+                      data-project-type="external-link"
+                    />
+                    {renderProjectCard(project, handleImageLoad)}
+                  </div>
+                ) : project.link ? (
                   <a
                     href={project.link}
                     target="_blank"
@@ -484,6 +500,20 @@ function renderProjectCard(project, onImageLoad) {
         </h3>
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
           {project.description}
+          {project.designCredit && (
+            <>
+              {" Layout design by "}
+              <a
+                href={project.designCredit.link}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="relative z-20 underline hover:no-underline"
+              >
+                {project.designCredit.name}
+              </a>
+              .
+            </>
+          )}
         </p>
 
         {(project.availability || project.screensaverStatus) && (
