@@ -132,10 +132,23 @@ const projects = [
       medium: "/images/artist-portfolio-medium.webp",
       large: "/images/artist-portfolio-large.webp",
     },
-    link: "https://www.davidgailsmith.com",
+    link: "https://robertburden.com",
     description:
       "A visually stunning portfolio showcasing an artist's work and creative journey.",
     categories: ["3d", "web"],
+  },
+  {
+    id: 11,
+    title: "Corporate Website",
+    image: {
+      small: "/images/corporate-website-small.webp",
+      medium: "/images/corporate-website-medium.webp",
+      large: "/images/corporate-website-large.webp",
+    },
+    link: "https://vlinc.com",
+    description:
+      "A corporate website showcasing VLinc's logistics, engineering, training, and sustainment services.",
+    categories: ["web"],
   },
   {
     id: 9,
@@ -145,7 +158,7 @@ const projects = [
       medium: "/images/microservice-medium.webp",
       large: "/images/microservice-large.webp",
     },
-    link: "",
+    link: "https://github.com/dgsmith7/SAM-opportunity-finder-integration-agent",
     description:
       "SOFIA (Samgov Opportunity Finding Integration Assistant) - A custom web-service designed to research and report government contracting opportunities with filtering and AI analysis.",
     categories: ["web", "ai"],
@@ -469,7 +482,7 @@ function renderProjectCard(project, onImageLoad) {
         >
           {project.title}
         </h3>
-        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
           {project.description}
         </p>
 
