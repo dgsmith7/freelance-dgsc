@@ -18,7 +18,7 @@ const projects = [
     categories: ["apps"],
     availability: "Coming soon",
     screensaverStatus: "Download free screensaver for Mac desktop",
-    screensaverDownload: "/downloads/Psychedelic%20Clock%20Screensaver.zip",
+    screensaverDownload: "", //"/downloads/Psychedelic%20Clock%20Screensaver.zip",
   },
   {
     id: 1,
