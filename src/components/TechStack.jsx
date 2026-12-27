@@ -158,7 +158,8 @@ function TechStack() {
         <p className="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
           With a unique blend of technical expertise and creative vision, I
           leverage modern tools to deliver solutions and visual appeal that AI
-          alone cannot provide. No vibecode, no slop, just{" "}
+          alone cannot provide. No vibecode, no slop, no 'artificial
+          enthusiasm', just{" "}
           <span className="text-primary font-bold">
             powerful solutions with a human touch
           </span>

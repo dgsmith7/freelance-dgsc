@@ -64,8 +64,8 @@ function Pricing() {
         <h2 className="text-3xl font-semibold text-center mb-3">Pricing</h2>
         <p className="text-center text-lightTextSecondary dark:text-darkTextSecondary mb-10 max-w-2xl mx-auto">
           Choose one of these transparent pricing options designed to deliver
-          excellent value for your investment or contact me for a custom quote
-          tailored to your specific project needs.
+          excellent value for your investment. These prices are flexible -
+          contact me for a custom quote tailored to your specific project needs.
         </p>
 
         <div className="grid md:grid-cols-3 gap-8">
