@@ -110,6 +110,9 @@ function About() {
                 className="h-24 sm:h-28 md:h-32 w-auto max-w-[35%] object-contain"
               />
             </div>
+            <div className="mb-4 text-sm text-center text-lightTextSecondary dark:text-darkTextSecondary">
+              DGS Creative LLC - established in 2018
+            </div>
 
             <div className="mb-4 text-sm text-center text-lightTextSecondary dark:text-darkTextSecondary">
               Leveraging military precision and discipline in the delivery of
