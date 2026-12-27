@@ -34,6 +34,62 @@ const projects = [
     categories: ["3d", "web"],
   },
   {
+    id: 11,
+    title: "Corporate Website",
+    image: {
+      small: "/images/corporate-website-small.webp",
+      medium: "/images/corporate-website-medium.webp",
+      large: "/images/corporate-website-large.webp",
+    },
+    link: "https://vlinc.com",
+    description:
+      "VLinc's corporate website showcasing their services. Custom content management system for news and employees.",
+    designCredit: {
+      name: "Phil Thomas",
+      link: "https://www.instagram.com/philillustrated/",
+    },
+    categories: ["web"],
+  },
+  {
+    id: 8,
+    title: "Artist Portfolio",
+    image: {
+      small: "/images/artist-portfolio-small.webp",
+      medium: "/images/artist-portfolio-medium.webp",
+      large: "/images/artist-portfolio-large.webp",
+    },
+    link: "https://robertburden.com",
+    description:
+      "A visually stunning portfolio showcasing an artist's work and creative journey with content management system integration.",
+    categories: ["3d", "web"],
+  },
+  {
+    id: 7,
+    title: "IPFS Ecosystem",
+    image: {
+      small: "/images/ipfs-ecosystem-small.webp",
+      medium: "/images/ipfs-ecosystem-medium.webp",
+      large: "/images/ipfs-ecosystem-large.webp",
+    },
+    link: "https://pin.dgs-creative.com/nodeinfo",
+    description:
+      "An operating node on the decentralized 'Interplanetary File System (IPFS)', as well as an invitation-only personal file-pinning service and API to access the node.",
+    categories: ["blockchain", "web"],
+  },
+  {
+    id: 9,
+    title: "Microservice / Custom API",
+    image: {
+      small: "/images/microservice-small.webp",
+      medium: "/images/microservice-medium.webp",
+      large: "/images/microservice-large.webp",
+    },
+    link: "https://github.com/dgsmith7/SAM-opportunity-finder-integration-agent",
+    description:
+      "SOFIA (Samgov Opportunity Finding Integration Assistant) - A custom web-service designed to research and report government contracting opportunities with filtering and AI analysis.",
+    categories: ["web", "ai"],
+  },
+  {
     id: 2,
     title: "Web3 Blockchain and Smart Contract Integration",
     image: {
@@ -111,62 +167,6 @@ const projects = [
   //     "A website that demonstrated multiple image filters written in GLSL shader language.",
   //  categories: ["3d", "web"],
   // },
-  {
-    id: 7,
-    title: "IPFS Ecosystem",
-    image: {
-      small: "/images/ipfs-ecosystem-small.webp",
-      medium: "/images/ipfs-ecosystem-medium.webp",
-      large: "/images/ipfs-ecosystem-large.webp",
-    },
-    link: "", //"https://pin.dgs-creative.com/nodeinfo",
-    description:
-      "An operating node on the decentralized 'Interplanetary File System (IPFS)', as well as an invitation-only personal file-pinning service and API to access the node.",
-    categories: ["blockchain", "web"],
-  },
-  {
-    id: 8,
-    title: "Artist Portfolio",
-    image: {
-      small: "/images/artist-portfolio-small.webp",
-      medium: "/images/artist-portfolio-medium.webp",
-      large: "/images/artist-portfolio-large.webp",
-    },
-    link: "https://robertburden.com",
-    description:
-      "A visually stunning portfolio showcasing an artist's work and creative journey with content management system integration.",
-    categories: ["3d", "web"],
-  },
-  {
-    id: 11,
-    title: "Corporate Website",
-    image: {
-      small: "/images/corporate-website-small.webp",
-      medium: "/images/corporate-website-medium.webp",
-      large: "/images/corporate-website-large.webp",
-    },
-    link: "https://vlinc.com",
-    description:
-      "VLinc's corporate website showcasing their services. Custom content management system for news and employees.",
-    designCredit: {
-      name: "Phil Thomas",
-      link: "https://www.instagram.com/philillustrated/",
-    },
-    categories: ["web"],
-  },
-  {
-    id: 9,
-    title: "Microservice / Custom API",
-    image: {
-      small: "/images/microservice-small.webp",
-      medium: "/images/microservice-medium.webp",
-      large: "/images/microservice-large.webp",
-    },
-    link: "https://github.com/dgsmith7/SAM-opportunity-finder-integration-agent",
-    description:
-      "SOFIA (Samgov Opportunity Finding Integration Assistant) - A custom web-service designed to research and report government contracting opportunities with filtering and AI analysis.",
-    categories: ["web", "ai"],
-  },
 ];
 
 /**
